@@ -84,7 +84,8 @@ namespace MacacaGames.EffectSystem
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {
-                        EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法啟動");
+                        if (EffectInfoExtensions.isShowBattleLog)
+                            EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法啟動");
                         return;
                     }
                 }
@@ -185,7 +186,8 @@ namespace MacacaGames.EffectSystem
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {
-                        EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法deactive");
+                        if (EffectInfoExtensions.isShowBattleLog)
+                            EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法deactive");
                         return;
                     }
                 }

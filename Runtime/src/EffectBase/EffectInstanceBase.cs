@@ -108,7 +108,9 @@ namespace MacacaGames.EffectSystem
         public void Start()
         {
 #if (USE_LOG)
-            EffectInfoExtensions.Log(GetStartEffectLog());
+            // 字串內插在呼叫端就先組好，Log 內的 isShowBattleLog 擋不到；先在這裡擋
+            if (EffectInfoExtensions.isShowBattleLog)
+                EffectInfoExtensions.Log(GetStartEffectLog());
 #endif
 
             isUsing = true;
@@ -220,7 +222,9 @@ namespace MacacaGames.EffectSystem
 
 
 #if (USE_LOG)
-            EffectInfoExtensions.Log(GetEndEffectLog());
+            // 字串內插在呼叫端就先組好，Log 內的 isShowBattleLog 擋不到；先在這裡擋
+            if (EffectInfoExtensions.isShowBattleLog)
+                EffectInfoExtensions.Log(GetEndEffectLog());
 #endif
         }
 
@@ -253,7 +257,8 @@ namespace MacacaGames.EffectSystem
         {
             if (isSleep == true)
             {
-                EffectInfoExtensions.Log($"Recover Sleep Effect: {info}");
+                if (EffectInfoExtensions.isShowBattleLog)
+                    EffectInfoExtensions.Log($"Recover Sleep Effect: {info}");
                 RemoveEffect();
                 return true;
             }
