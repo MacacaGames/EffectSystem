@@ -12,7 +12,18 @@ public class EffectInstanceList : ICollection<EffectInstanceBase>
         private List<EffectInstanceBase> effects = new List<EffectInstanceBase>();
 
         public int Count => effects.Count;
-        public int CountWithoutSleep => effects.Count(m => m.isSleep == false);
+        public int CountWithoutSleep
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < effects.Count; i++)
+                {
+                    if (effects[i].isSleep == false) count++;
+                }
+                return count;
+            }
+        }
         public int countLimit { get; private set; }
 
         bool isDirty = false;

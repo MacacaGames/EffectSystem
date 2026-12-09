@@ -91,12 +91,15 @@ namespace MacacaGames.EffectSystem
                 }
             }
 
-            var random = new System.Random();
-            //檢查機率觸發
-            if (random.NextDouble() > effectInfo.activeProbability)
+            //檢查機率觸發；機率 >= 1 時 NextDouble()（落在 [0,1)）不可能大於它，不必建 Random
+            if (effectInfo.activeProbability < 1f)
             {
-                //EffectInfoExtensions.Log("Active 機率沒中！");
-                return;
+                var random = new System.Random();
+                if (random.NextDouble() > effectInfo.activeProbability)
+                {
+                    //EffectInfoExtensions.Log("Active 機率沒中！");
+                    return;
+                }
             }
 
             //檢查Cooldown
@@ -197,12 +200,15 @@ namespace MacacaGames.EffectSystem
             //只有Active時才能Deactive
             if (isActive == true)
             {
-                var random = new System.Random();
-                //檢查機率觸發
-                if (random.NextDouble() > effectInfo.deactiveProbability)
+                //檢查機率觸發；機率 >= 1 時不必建 Random（同 OnActive）
+                if (effectInfo.deactiveProbability < 1f)
                 {
-                    EffectInfoExtensions.Log("Dective 機率沒中！");
-                    return;
+                    var random = new System.Random();
+                    if (random.NextDouble() > effectInfo.deactiveProbability)
+                    {
+                        EffectInfoExtensions.Log("Dective 機率沒中！");
+                        return;
+                    }
                 }
 
                 ForceDeactive(info);
