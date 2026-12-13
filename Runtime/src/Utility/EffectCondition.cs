@@ -71,6 +71,11 @@ namespace MacacaGames.EffectSystem
             maintainTimeTimer.Stop();
         }
 
+        static bool HasRequirement(List<string> requirement)
+        {
+            return requirement != null && requirement.Count > 0;
+        }
+
         // Active / Deactive
         public void OnActive(EffectTriggerConditionInfo info)
         {
@@ -78,9 +83,11 @@ namespace MacacaGames.EffectSystem
                 return;
 
 
-            if (effectInfo.activeRequirementLists != null)
+            // 沒宣告條件就不查（避免每次觸發都走進 activeRequirementLists 的「未註冊」log 分支）
+            List<ConditionRequirement> activeRequirementLists = HasRequirement(effectInstance.info.activeRequirement) ? effectInfo.activeRequirementLists : null;
+            if (activeRequirementLists != null)
             {
-                foreach (var requirement in effectInfo.activeRequirementLists)
+                foreach (var requirement in activeRequirementLists)
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {
@@ -183,9 +190,10 @@ namespace MacacaGames.EffectSystem
             if (effectInstance.RemoveSleepyEffect())
                 return;
 
-            if (effectInfo.deactiveRequirementLists != null)
+            List<ConditionRequirement> deactiveRequirementLists = HasRequirement(effectInstance.info.deactiveRequirement) ? effectInfo.deactiveRequirementLists : null;
+            if (deactiveRequirementLists != null)
             {
-                foreach (var requirement in effectInfo.deactiveRequirementLists)
+                foreach (var requirement in deactiveRequirementLists)
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {

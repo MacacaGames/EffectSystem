@@ -70,7 +70,7 @@ namespace MacacaGames.EffectSystem.Model
             {
                 if (GetDeactiveRequirementLists == null)
                 {
-                    Console.WriteLine("No registe the GetActiveRequirementLists");
+                    Console.WriteLine("No registe the GetDeactiveRequirementLists");
                 }
                 return GetDeactiveRequirementLists?.Invoke(deactiveRequirement); ;
             }
