@@ -68,6 +68,11 @@ git submodule add https://github.com/MacacaGames/EffectSystem.git MyPackages
 }
 ```
 
+### Unity 編輯工具
+
+- 開啟 **Window → Text Template Creater Window**，指定文字模板，貼上以 Tab 分欄的資料。第一列的欄位名稱會依序替換模板中的同名文字。按 **Create Text** 會合併各列結果並覆寫 `Assets/EFFECT.txt`。保留的「輸出指定Key」欄位不影響檔名。
+- 透過 **Assets → Create → GameResource → EffectResource** 建立資產，或選取現有資產。在 Inspector 設定 `prefabPath` 後按 **Get All View Prefab**，即可從指定資料夾及子資料夾重建清單。支援 Undo。清單為空時會使用預設 Prefab。
+
 ---
 
 # 伺服器端 .csproj 設定
@@ -75,6 +80,8 @@ git submodule add https://github.com/MacacaGames/EffectSystem.git MyPackages
 若專案在伺服器端（Unity 外）使用 EffectSystem，需自行建立 `.csproj` 檔案（因為這些是專案特定的，不包含在本 Repository 中）。
 
 在 EffectSystem submodule 目錄**外部**建立以下兩個檔案（例如同層父目錄）：
+
+兩個專案都需要加入伺服器端使用的 Unity 型別參考，例如提供 `GameObject`、`Transform` 和 `Debug` 的 `UnityEngine.CoreModule`。僅安裝 MessagePack 套件無法提供所有必要型別。
 
 ### EffectSystem.Model.csproj
 
@@ -122,9 +129,6 @@ git submodule add https://github.com/MacacaGames/EffectSystem.git MyPackages
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Sirenix.OdinInspector.Attributes">
-            <HintPath>EffectSystem/Runtime/Dlls/Sirenix.OdinInspector.Attributes.dll</HintPath>
-        </Reference>
         <Reference Include="Macaca.Utility">
             <HintPath>EffectSystem/Runtime/Dlls/Macaca.Utility.dll</HintPath>
         </Reference>

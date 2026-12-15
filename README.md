@@ -68,6 +68,11 @@ git submodule add https://github.com/MacacaGames/EffectSystem.git MyPackages
 }
 ```
 
+### Unity editor tools
+
+- Open **Window → Text Template Creater Window**, assign a text template, and paste tab-separated rows. Each header in the first row replaces matching text in the template in column order. **Create Text** combines the results and overwrites `Assets/EFFECT.txt`. The existing export key field does not change the filename.
+- Choose **Assets → Create → GameResource → EffectResource** or select an existing asset. Set `prefabPath` in the Inspector and click **Get All View Prefab** to rebuild the list from those folders and their subfolders. The operation supports Undo. An empty list uses the default prefab.
+
 ---
 
 # Server-Side .csproj Setup
@@ -75,6 +80,8 @@ git submodule add https://github.com/MacacaGames/EffectSystem.git MyPackages
 If your project uses EffectSystem on the server side (outside Unity), create your own `.csproj` files since they are project-specific and not included in this repository.
 
 Create the following two files **outside** the EffectSystem submodule directory (e.g., in the same parent folder):
+
+Both projects need your server’s Unity type references (for example, `UnityEngine.CoreModule` for `GameObject`, `Transform`, and `Debug`). The MessagePack packages alone do not provide all of these types.
 
 ### EffectSystem.Model.csproj
 
@@ -122,9 +129,6 @@ Create the following two files **outside** the EffectSystem submodule directory 
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Sirenix.OdinInspector.Attributes">
-            <HintPath>EffectSystem/Runtime/Dlls/Sirenix.OdinInspector.Attributes.dll</HintPath>
-        </Reference>
         <Reference Include="Macaca.Utility">
             <HintPath>EffectSystem/Runtime/Dlls/Macaca.Utility.dll</HintPath>
         </Reference>
