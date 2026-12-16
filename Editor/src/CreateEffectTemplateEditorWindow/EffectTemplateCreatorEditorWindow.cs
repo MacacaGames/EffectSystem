@@ -83,7 +83,6 @@ namespace MacacaGames.EffectSystem.Editor
 
         //string Template
 
-        //[Button]
         void AddEffectTemplate()
         {
             // string s = File.ReadAllText(managerPath);

@@ -7,9 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Reference Include="Sirenix.OdinInspector.Attributes">
-            <HintPath>./Dlls/Sirenix.OdinInspector.Attributes.dll</HintPath>
-        </Reference>
         <Reference Include="Macaca.Utility">
             <HintPath>./Dlls/Macaca.Utility.dll</HintPath>
         </Reference>

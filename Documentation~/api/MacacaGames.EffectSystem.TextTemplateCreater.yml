@@ -16,20 +16,20 @@ items:
   type: Class
   source:
     remote:
-      path: Editor/EditorWindow/TextTemplateCreater.cs
+      path: Editor/src/EditorWindow/TextTemplateCreater.cs
       branch: main
       repo: git@github.com:MacacaGames/EffectSystem.git
     id: TextTemplateCreater
-    path: ../Editor/EditorWindow/TextTemplateCreater.cs
-    startLine: 12
+    path: ../Editor/src/EditorWindow/TextTemplateCreater.cs
+    startLine: 10
   assemblies:
   - Macaca.EffectSystem.Editor
   namespace: MacacaGames.EffectSystem
   syntax:
-    content: 'public class TextTemplateCreater : OdinEditorWindow'
+    content: 'public class TextTemplateCreater : EditorWindow'
     content.vb: >-
       Public Class TextTemplateCreater
-          Inherits OdinEditorWindow
+          Inherits EditorWindow
   inheritance:
   - System.Object
   modifiers.csharp:
@@ -51,12 +51,12 @@ items:
   type: Method
   source:
     remote:
-      path: Editor/EditorWindow/TextTemplateCreater.cs
+      path: Editor/src/EditorWindow/TextTemplateCreater.cs
       branch: main
       repo: git@github.com:MacacaGames/EffectSystem.git
     id: ConvertDataStr
-    path: ../Editor/EditorWindow/TextTemplateCreater.cs
-    startLine: 38
+    path: ../Editor/src/EditorWindow/TextTemplateCreater.cs
+    startLine: 50
   assemblies:
   - Macaca.EffectSystem.Editor
   namespace: MacacaGames.EffectSystem
@@ -86,12 +86,12 @@ items:
   type: Method
   source:
     remote:
-      path: Editor/EditorWindow/TextTemplateCreater.cs
+      path: Editor/src/EditorWindow/TextTemplateCreater.cs
       branch: main
       repo: git@github.com:MacacaGames/EffectSystem.git
     id: CreateText
-    path: ../Editor/EditorWindow/TextTemplateCreater.cs
-    startLine: 68
+    path: ../Editor/src/EditorWindow/TextTemplateCreater.cs
+    startLine: 79
   assemblies:
   - Macaca.EffectSystem.Editor
   namespace: MacacaGames.EffectSystem
