@@ -108,12 +108,16 @@ namespace MacacaGames.EffectSystem
         public void Start()
         {
 #if (USE_LOG)
-            EffectInfoExtensions.Log(GetStartEffectLog());
+            // 字串內插在呼叫端就先組好，Log 內的 isShowBattleLog 擋不到；先在這裡擋
+            if (EffectInfoExtensions.isShowBattleLog)
+                EffectInfoExtensions.Log(GetStartEffectLog());
 #endif
 
             isUsing = true;
 
-            condition = new EffectCondition(this);
+            // Reset() 已建好、尚未被用過的 condition 直接沿用；沒走 Reset 的路徑（CreateEffect）才新建
+            if (condition == null)
+                condition = new EffectCondition(this);
 
             effectSystem.RegistEffectTriggerCondition(this);
 
@@ -220,7 +224,9 @@ namespace MacacaGames.EffectSystem
 
 
 #if (USE_LOG)
-            EffectInfoExtensions.Log(GetEndEffectLog());
+            // 字串內插在呼叫端就先組好，Log 內的 isShowBattleLog 擋不到；先在這裡擋
+            if (EffectInfoExtensions.isShowBattleLog)
+                EffectInfoExtensions.Log(GetEndEffectLog());
 #endif
         }
 
@@ -253,7 +259,8 @@ namespace MacacaGames.EffectSystem
         {
             if (isSleep == true)
             {
-                EffectInfoExtensions.Log($"Recover Sleep Effect: {info}");
+                if (EffectInfoExtensions.isShowBattleLog)
+                    EffectInfoExtensions.Log($"Recover Sleep Effect: {info}");
                 RemoveEffect();
                 return true;
             }
@@ -298,17 +305,26 @@ namespace MacacaGames.EffectSystem
 
         protected static object[] modelsCache = null;
 
+        // 標了 [EffectInstanceBaseInject] 的成員只取決於型別，每個型別只反射一次
+        static readonly Dictionary<Type, MemberInfo[]> injectMembersCache = new Dictionary<Type, MemberInfo[]>();
+
         internal void InjectModels(object targetObject)
         {
             Type contract = targetObject.GetType();
 
-            IEnumerable<MemberInfo> members =
-                contract.FindMembers(
+            if (!injectMembersCache.TryGetValue(contract, out MemberInfo[] members))
+            {
+                members = contract.FindMembers(
                     MemberTypes.Property | MemberTypes.Field,
                     BindingFlags.FlattenHierarchy | BindingFlags.NonPublic | BindingFlags.Public |
                     BindingFlags.Instance | BindingFlags.Static,
                     (m, i) => m.GetCustomAttribute(typeof(EffectInstanceBaseInjectAttribute), true) != null,
                     null);
+                injectMembersCache.Add(contract, members);
+            }
+
+            // 沒有任何標記成員時，後面的分組與注入本來就什麼都不做
+            if (members.Length == 0) return;
 
             var groupedMember = members.GroupBy(m => m.GetMemberType());
             foreach (var gp in groupedMember)

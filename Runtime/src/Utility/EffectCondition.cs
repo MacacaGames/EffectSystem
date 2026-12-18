@@ -71,6 +71,11 @@ namespace MacacaGames.EffectSystem
             maintainTimeTimer.Stop();
         }
 
+        static bool HasRequirement(List<string> requirement)
+        {
+            return requirement != null && requirement.Count > 0;
+        }
+
         // Active / Deactive
         public void OnActive(EffectTriggerConditionInfo info)
         {
@@ -78,24 +83,30 @@ namespace MacacaGames.EffectSystem
                 return;
 
 
-            if (effectInfo.activeRequirementLists != null)
+            // 沒宣告條件就不查（避免每次觸發都走進 activeRequirementLists 的「未註冊」log 分支）
+            List<ConditionRequirement> activeRequirementLists = HasRequirement(effectInstance.info.activeRequirement) ? effectInfo.activeRequirementLists : null;
+            if (activeRequirementLists != null)
             {
-                foreach (var requirement in effectInfo.activeRequirementLists)
+                foreach (var requirement in activeRequirementLists)
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {
-                        EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法啟動");
+                        if (EffectInfoExtensions.isShowBattleLog)
+                            EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法啟動");
                         return;
                     }
                 }
             }
 
-            var random = new System.Random();
-            //檢查機率觸發
-            if (random.NextDouble() > effectInfo.activeProbability)
+            //檢查機率觸發；機率 >= 1 時 NextDouble()（落在 [0,1)）不可能大於它，不必建 Random
+            if (effectInfo.activeProbability < 1f)
             {
-                //EffectInfoExtensions.Log("Active 機率沒中！");
-                return;
+                var random = new System.Random();
+                if (random.NextDouble() > effectInfo.activeProbability)
+                {
+                    //EffectInfoExtensions.Log("Active 機率沒中！");
+                    return;
+                }
             }
 
             //檢查Cooldown
@@ -179,13 +190,15 @@ namespace MacacaGames.EffectSystem
             if (effectInstance.RemoveSleepyEffect())
                 return;
 
-            if (effectInfo.deactiveRequirementLists != null)
+            List<ConditionRequirement> deactiveRequirementLists = HasRequirement(effectInstance.info.deactiveRequirement) ? effectInfo.deactiveRequirementLists : null;
+            if (deactiveRequirementLists != null)
             {
-                foreach (var requirement in effectInfo.deactiveRequirementLists)
+                foreach (var requirement in deactiveRequirementLists)
                 {
                     if (requirement.IsRequirementsFulfilled(info) == false)
                     {
-                        EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法deactive");
+                        if (EffectInfoExtensions.isShowBattleLog)
+                            EffectInfoExtensions.Log($"[Effect EffectInfoExtensions] {info} 的 ActiveRequirementList {requirement} 條件不符合，無法deactive");
                         return;
                     }
                 }
@@ -195,12 +208,15 @@ namespace MacacaGames.EffectSystem
             //只有Active時才能Deactive
             if (isActive == true)
             {
-                var random = new System.Random();
-                //檢查機率觸發
-                if (random.NextDouble() > effectInfo.deactiveProbability)
+                //檢查機率觸發；機率 >= 1 時不必建 Random（同 OnActive）
+                if (effectInfo.deactiveProbability < 1f)
                 {
-                    EffectInfoExtensions.Log("Dective 機率沒中！");
-                    return;
+                    var random = new System.Random();
+                    if (random.NextDouble() > effectInfo.deactiveProbability)
+                    {
+                        EffectInfoExtensions.Log("Dective 機率沒中！");
+                        return;
+                    }
                 }
 
                 ForceDeactive(info);
